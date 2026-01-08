@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Efficient Multi Cloud Storage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 50, 0.6);
+            z-index: 0;
+        }
+
+        header {
+            width: 100%;
+            background: rgba(0, 31, 77, 0.85);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        header .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            background: rgba(0, 31, 77, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background: #00d4ff;
+            color: #001f4d;
+        }
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #00d4ff, 0 0 30px #00d4ff;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            color: #e8e8e8;
+            text-shadow: 0 0 5px #000;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #007bff, #00bfff);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #0056b3, #0080ff);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .about {
+            background: rgba(0, 0, 50, 0.65);
+            backdrop-filter: blur(12px);
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin: 50px auto;
+            max-width: 1000px;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            animation: slideUp 1.2s ease;
+        }
+
+        .about h2 {
+            color: #00d4ff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 850px;
+            margin: 15px auto;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #fff;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 18px;
+            background: rgba(0, 31, 77, 0.85);
+            color: #00d4ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+            margin-top: auto;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header .header-inner { flex-direction: column; text-align: center; gap: 10px; }
+            nav ul { flex-direction: column; gap: 10px; margin-top: 10px; }
+            .hero h1 { font-size: 2em; }
+            .hero p { font-size: 1em; padding: 0 10px; }
+            .btn { padding: 10px 25px; font-size: 0.95em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">☁️ Multi Cloud Storage</div>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/owner_login">Owner</a></li>
+                    <li><a href="/cloud1_login">Cloud 1</a></li>
+                    <li><a href="/cloud2_login">Cloud 2</a></li>
+                    <li><a href="/admin_login">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Efficient Multi Cloud Storage System</h1>
+        <p>Dynamic Replication & Placement Algorithm for Reliable Cloud Data Management</p>
+        <div>
+            <a href="/owner_login" class="btn">Owner Module</a>
+            <a href="/cloud1_login" class="btn">Cloud 1</a>
+            <a href="/cloud2_login" class="btn">Cloud 2</a>
+            <a href="/admin_login" class="btn">Admin</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About the Project</h2>
+        <p>
+            This project simulates an intelligent multi-cloud environment where uploaded files 
+            are dynamically replicated between <strong>Cloud 1</strong> and <strong>Cloud 2</strong> 
+            depending on their availability.
+        </p>
+        <p>
+            When the <strong>Owner</strong> uploads data, it is stored in Cloud 1 (if active). 
+            Once Cloud 2 is switched ON, replication ensures that the data is securely 
+            synchronized across both clouds for redundancy and faster access.
+        </p>
+        <p>
+            If one cloud goes offline, the system automatically switches to the available 
+            cloud, ensuring zero downtime and continuous accessibility.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Efficient Multi Cloud Storage</p>
+    </footer>
+
+</body>
+</html>

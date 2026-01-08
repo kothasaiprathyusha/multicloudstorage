@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Files</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url('static/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 50, 0.6);
+            z-index: 0;
+        }
+
+        .container {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding: 2rem 2rem 4rem 2rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            width: 100%;
+            background: rgba(0, 31, 77, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            margin-bottom: 30px;
+        }
+
+        header .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 2rem;
+        }
+
+        header h2 {
+            color: #00d4ff;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        header .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(0, 31, 77, 0.6);
+        }
+
+        header .nav-links a:hover {
+            background: #00d4ff;
+            color: #001f4d;
+        }
+
+        .btn-logout {
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .table-section {
+            margin-bottom: 50px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 50, 0.65);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            word-break: break-word;
+            color: #f0f0f0;
+        }
+
+        th {
+            background: #001f4d;
+            color: #00e6e6;
+            font-weight: 600;
+        }
+
+        .status-on {
+            color: #00ffb3;
+            font-weight: 700;
+            text-shadow: 0 0 10px #00ffb3, 0 0 20px #00ffb3;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .status-off {
+            color: #ff4b5c;
+            font-weight: 700;
+            text-shadow: 0 0 10px #ff4b5c, 0 0 20px #ff4b5c;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #00ffb3;
+            }
+
+            to {
+                text-shadow: 0 0 20px #00ffb3, 0 0 40px #00ffb3;
+            }
+        }
+
+        .upload-section {
+            background: rgba(0, 0, 50, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .upload-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0, 212, 255, 0.5);
+        }
+
+        input[type="text"] {
+            border-radius: 10px;
+        }
+
+        button.btn {
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            background: rgba(0, 31, 77, 0.85);
+            color: #00d4ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            header .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            th,
+            td {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <h2>☁️ Your Cloud Files</h2>
+            <div class="nav-links">
+                <a href="owner_dashboard">Home</a>
+                <a href="/cloud_files">Cloud Files</a>
+                <a href="/owner_logout" class="btn btn-danger btn-logout">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Cloud1 Table -->
+        <div class="table-section table-responsive">
+            <h4>Cloud1 Files</h4>
+            <table class="table table-striped file-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Replicated</th>
+                        <th>Upload Time</th>
+                        <th>Encryption Key</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in cloud1_files %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{% if file.replicated %}<span class="status-on">Yes</span>{% else %}<span
+                                class="status-off">No</span>{% endif %}</td>
+                        <td>{{ file.upload_time }}</td>
+                        <td>{{ file.encryption_key }}</td>
+                        <td>
+                            <form action="/delete/{{ file.filename }}" method="POST"
+                                onsubmit="return confirm('Delete this file?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No files in Cloud1</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cloud2 Table -->
+        <div class="table-section table-responsive">
+            <h4>Cloud2 Files</h4>
+            <table class="table table-striped file-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Upload Time</th>
+                        <th>Encryption Key</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in cloud2_files %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{{ file.upload_time }}</td>
+                        <td>{{ file.encryption_key }}</td>
+                        <td>
+                            <form action="/delete/{{ file.filename }}" method="POST"
+                                onsubmit="return confirm('Delete this file?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No files in Cloud2</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="upload-section">
+            <h4>🔓 Secure Download (Enter File Name & Key)</h4>
+            <form action="/secure_download" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <input type="text" name="filename" class="form-control" placeholder="Enter File Name" required>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" name="key" class="form-control" placeholder="Enter Decryption Key" required>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Download</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Efficient Multi Cloud Storage</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

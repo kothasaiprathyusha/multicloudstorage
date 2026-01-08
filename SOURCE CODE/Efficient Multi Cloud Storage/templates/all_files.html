@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Multi Cloud Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: url('static/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            color: #fff;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 50, 0.6);
+            z-index: 0;
+        }
+
+        header {
+            background: rgba(0, 31, 77, 0.95);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            z-index: 2;
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: #00d4ff;
+        }
+
+        header a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #00d4ff;
+        }
+
+        main {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .dashboard-card {
+            background: rgba(0, 31, 77, 0.85);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h4 {
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+
+        .status-on {
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        .status-off {
+            color: #ff4d4d;
+            font-weight: 700;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 50, 100, 0.6);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        th, td {
+            padding: 0.8rem;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        th {
+            background: rgba(0, 31, 77, 0.9);
+            color: #00d4ff;
+            text-align: center;
+        }
+
+        td {
+            color: #f0f0f0;
+            text-align: center;
+        }
+
+        .btn-custom {
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        .alert {
+            z-index: 5;
+            position: relative;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: rgba(0, 31, 77, 0.95);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>☁️ Admin Dashboard</h1>
+        <nav>
+            <a href="/admin_dashboard">Home</a>
+            <a href="/all_files">Cloud Files</a>
+            <a href="/registered_users">Registered Users</a>
+            <a href="/admin_logout">Log Out</a>
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Cloud1 Files -->
+        <div class="dashboard-card">
+            <h4>📁 Cloud1 Files</h4>
+            <table class="table table-hover table-striped file-table mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Filename</th>
+                        <th>Owner ID</th>
+                        <th>Upload Time</th>
+                        <th>Replicated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in cloud1_files %}
+                    <tr>
+                        <td>{{ file.id }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{{ file.owner_id }}</td>
+                        <td>{{ file.upload_time }}</td>
+                        <td>{{ '✅ Yes' if file.replicated else '❌ No' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cloud2 Files -->
+        <div class="dashboard-card">
+            <h4>📂 Cloud2 Files</h4>
+            <table class="table table-hover table-striped file-table mt-3">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Filename</th>
+                        <th>Owner ID</th>
+                        <th>Upload Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in cloud2_files %}
+                    <tr>
+                        <td>{{ file.id }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{{ file.owner_id }}</td>
+                        <td>{{ file.upload_time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/cloud1" class="btn btn-secondary btn-custom">🔍 View Cloud1 Dashboard</a>
+            <a href="/cloud2" class="btn btn-secondary btn-custom">🔍 View Cloud2 Dashboard</a>
+            <a href="/admin_login" class="btn btn-danger btn-custom">Logout</a>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 Multi Cloud Storage — Admin Dashboard
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

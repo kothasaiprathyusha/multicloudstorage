@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Owner Registration | Multi Cloud Storage</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 60, 0.7), rgba(0, 0, 100, 0.7)),
+                  url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 1.2s ease;
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .register-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 50px 40px;
+      width: 400px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 25px rgba(0, 191, 255, 0.3);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .register-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(from 180deg, #007bff, #00c6ff, #007bff);
+      animation: rotate 6s linear infinite;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 1.8em;
+      color: #fff;
+      text-shadow: 0 0 15px #00bfff;
+    }
+
+    label {
+      text-align: left;
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #d9e6ff;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      outline: none;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #d8eaff;
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 12px #00c6ff;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #007bff, #00bfff);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      padding: 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(0, 191, 255, 0.6);
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 0.9em;
+      color: #d0e9ff;
+    }
+
+    .extra-links a {
+      color: #4dd2ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h2>Owner Registration</h2>
+    <form action="/owner_register" method="POST">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Enter your name" required>
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create a password" required>
+
+      <button type="submit">Register</button>
+    </form>
+    <div class="extra-links">
+      Already registered? <a href="/owner_login">Login</a>
+    </div>
+  </div>
+</body>
+</html>

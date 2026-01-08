@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud1 Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url('static/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 50, 0.6);
+            z-index: 0;
+        }
+
+        .container {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            width: 100%;
+            background: rgba(0, 31, 77, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        header .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 2rem;
+        }
+
+        header h2 {
+            color: #00d4ff;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        header .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(0, 31, 77, 0.6);
+        }
+
+        header .nav-links a:hover {
+            background: #00d4ff;
+            color: #001f4d;
+        }
+
+        .cloud-section {
+            padding: 20px;
+            background: rgba(0, 0, 50, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 10px;
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.3);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .status-on {
+            color: #00ffb3;
+            font-weight: 700;
+            text-shadow: 0 0 10px #00ffb3, 0 0 20px #00ffb3;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .status-off {
+            color: #ff4b5c;
+            font-weight: 700;
+            text-shadow: 0 0 10px #ff4b5c, 0 0 20px #ff4b5c;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #00ffb3;
+            }
+            to {
+                text-shadow: 0 0 20px #00ffb3, 0 0 40px #00ffb3;
+            }
+        }
+
+        .file-table th,
+        .file-table td {
+            vertical-align: middle;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(0, 0, 50, 0.65);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        th {
+            background: #001f4d;
+            color: #00e6e6;
+            font-weight: 600;
+        }
+
+        input#search-file {
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 31, 77, 0.85);
+            color: #00d4ff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+            z-index: 2;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            header .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            th,
+            td {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <h2>☁️ Multi Cloud Storage - Cloud-1</h2>
+            <div class="nav-links">
+                <a href="/cloud1_logout" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} mt-2">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Cloud Status -->
+        <div class="cloud-section">
+            Status:
+            {% if cloud_status == 'ON' %}
+            <span class="status-on">ON</span>
+            {% else %}
+            <span class="status-off">OFF</span>
+            {% endif %}
+            <a href="/toggle/Cloud1" class="btn btn-sm btn-outline-primary ms-2">Toggle</a><br>
+            <small style="color:white;">Last updated: {{ last_updated }}</small>
+        </div>
+
+        <!-- Files in Cloud1 -->
+        <div class="file-section table-responsive mt-3">
+            <h4>All Files in Cloud1</h4>
+            <input type="text" id="search-file" class="form-control" placeholder="Search files by name...">
+            <table class="table table-striped file-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Owner ID</th>
+                        <th>Replicated</th>
+                        <th>Upload Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in files %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{{ file.owner_id }}</td>
+                        <td>
+                            {% if file.replicated %}
+                            <span class="status-on">Yes</span>
+                            {% else %}
+                            <span class="status-off">No</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ file.upload_time }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No files in Cloud1</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="file-section table-responsive mt-4">
+            <h4>Pending Replications</h4>
+            <table class="table table-striped file-table">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>File Name</th>
+                        <th>Owner ID</th>
+                        <th>Upload Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for file in pending_files %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ file.filename }}</td>
+                        <td>{{ file.owner_id }}</td>
+                        <td>{{ file.upload_time }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No pending replications</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cloud-section mt-3">
+            <p>Total Files: <strong>{{ total_files }}</strong> | Replicated: <strong>{{ replicated_count }}</strong> |
+                Pending: <strong>{{ non_replicated_count }}</strong></p>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <canvas id="cloudChart" width="150" height="150" style="max-width:150px;"></canvas>
+            <div id="chartData" data-replicated="{{ replicated_count | default(0) }}"
+                data-nonreplicated="{{ non_replicated_count | default(0) }}">
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 Efficient Multi Cloud Storage - Cloud-1</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const dataElement = document.getElementById('chartData');
+        const replicated = parseInt(dataElement.dataset.replicated) || 0;
+        const nonReplicated = parseInt(dataElement.dataset.nonreplicated) || 0;
+
+        const ctx = document.getElementById('cloudChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Replicated', 'Not Replicated'],
+                datasets: [{
+                    data: [replicated, nonReplicated],
+                    backgroundColor: ['#28a745', '#dc3545'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: false,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, padding: 8 }
+                    },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+
+        document.getElementById('search-file').addEventListener('input', function () {
+            let filter = this.value.toLowerCase();
+            document.querySelectorAll('.file-table tbody tr').forEach(row => {
+                row.style.display = row.children[1].textContent.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+
+        setInterval(() => {
+            location.reload();
+        }, 15000); // refresh every 15 seconds
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+Programming Language - python 
+Frame works - 1 ) Flask(for backend)
+              2 )cryptography 
+              3 )pymysql(for database connectivity)
+
+
+
+1️⃣ What is a Placement Algorithm?
+
+In the context of multi-cloud storage systems (or distributed systems in general):
+
+A placement algorithm decides where to store data (which server or cloud) so that it is efficient, reliable, and balanced.
+
+Key goals of a placement algorithm:
+
+Load balancing: Avoid overloading one cloud/server.
+
+Fault tolerance: Store copies in multiple locations.
+
+Efficiency: Minimize storage cost and network latency.
+
+Replication management: Decide which cloud gets the primary file and which gets replicas.
+
+Example:
+
+You have Cloud1 and Cloud2.
+
+You want to store file X.
+
+Placement algorithm might say:
+
+Primary copy → Cloud1
+
+Replica → Cloud2
+
+Common placement strategies in cloud systems:
+
+Round-robin: Alternate storage between clouds.
+
+Random placement: Randomly pick a cloud.
+
+Load-based: Store in the cloud with less current storage.
+
+Priority-based: // we are using priority based algorithm 
+
+
+Priority-based: Use a specific cloud first (e.g., cheaper or faster).
+Where did you use it in your project?
+
+In your Efficient Multi Cloud Storage System, the placement algorithm is used in the replication and cloud storage decision:
+
+Owner uploads a file → system decides which cloud stores the primary copy.
+
+In your case, Cloud1 is usually the primary.
+
+System decides where to replicate the file → Cloud2 stores the replica.
+
+So the algorithm behind this decision (primary → Cloud1, replica → Cloud2) is your placement algorithm.
+
+Why it matters:
+
+It ensures that even if one cloud goes offline, your data is safe.
+
+It maintains redundancy.
+
+It indirectly improves efficiency, because you don’t randomly or unnecessarily replicate everywhere.
+
+In your project, the way you described it:
+
+Owner uploads file → Primary copy goes to Cloud1 → Replica goes to Cloud2
+
+This clearly always uses a specific cloud first, rather than alternating, randomizing, or checking current load.
+
+✅ So your placement strategy is Priority-based Placement. 
